@@ -1,0 +1,755 @@
+!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Health for All | SDG 3</title>
+
+<style>
+:root {
+  --green: #168653;
+  --dark: #105b3b;
+  --light: #eaf7ef;
+  --white: #ffffff;
+  --text: #26352d;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background: #f8fcf9;
+  line-height: 1.6;
+}
+
+header {
+  background: var(--white);
+  padding: 15px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  box-shadow: 0 2px 12px #00000012;
+}
+
+.logo {
+  color: var(--green);
+  font-size: 23px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+nav a:hover {
+  color: var(--green);
+}
+
+.hero {
+  padding: 90px 8%;
+  background: linear-gradient(120deg, #e5f7ec, #c7eed6);
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: clamp(35px, 6vw, 58px);
+  color: var(--dark);
+  line-height: 1.15;
+  margin-bottom: 20px;
+}
+
+.hero p {
+  max-width: 700px;
+  margin: 0 auto 25px;
+  font-size: 18px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 12px 24px;
+  border-radius: 7px;
+  background: var(--green);
+  color: white;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.btn:hover {
+  background: var(--dark);
+}
+
+section {
+  padding: 65px 8%;
+  scroll-margin-top: 80px;
+}
+
+.section-title {
+  text-align: center;
+  color: var(--dark);
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.subtitle {
+  text-align: center;
+  max-width: 750px;
+  margin: 0 auto 35px;
+  color: #607168;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #0000000c;
+  border: 1px solid #e4eee7;
+}
+
+.card h3 {
+  color: var(--green);
+  margin-bottom: 10px;
+}
+
+.card .emoji {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.highlight {
+  background: var(--light);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+  margin-top: 30px;
+}
+
+.stat {
+  background: white;
+  padding: 22px;
+  border-radius: 10px;
+  text-align: center;
+}
+
+.stat h3 {
+  color: var(--green);
+  font-size: 27px;
+}
+
+ul {
+  padding-left: 22px;
+}
+
+li {
+  margin: 8px 0;
+}
+
+.quiz-box, .contact-box {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px #00000010;
+}
+
+.quiz-question {
+  margin-bottom: 23px;
+}
+
+.quiz-question label {
+  display: block;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+input[type="text"],
+input[type="email"],
+textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0 16px;
+  border: 1px solid #ccd9d0;
+  border-radius: 7px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 120px;
+}
+
+#quiz-result, #contact-result {
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+footer {
+  text-align: center;
+  padding: 30px 8%;
+  background: #104c34;
+  color: white;
+}
+
+footer a {
+  color: white;
+}
+
+/* Chatbot */
+
+.chat-button {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 50px;
+  padding: 15px 20px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 4px 14px #0004;
+  z-index: 20;
+}
+
+.chat-window {
+  display: none;
+  position: fixed;
+  bottom: 85px;
+  right: 22px;
+  width: min(340px, calc(100vw - 30px));
+  height: 430px;
+  background: white;
+  border-radius: 13px;
+  box-shadow: 0 5px 25px #0003;
+  z-index: 20;
+  overflow: hidden;
+}
+
+.chat-header {
+  background: var(--green);
+  color: white;
+  padding: 15px;
+  font-weight: bold;
+}
+
+.chat-messages {
+  height: 315px;
+  padding: 13px;
+  overflow-y: auto;
+  font-size: 14px;
+}
+
+.message {
+  background: #eaf7ef;
+  padding: 10px;
+  border-radius: 9px;
+  margin-bottom: 10px;
+  max-width: 90%;
+}
+
+.user-message {
+  background: #dcecff;
+  margin-left: auto;
+}
+
+.chat-input {
+  display: flex;
+  padding: 8px;
+  border-top: 1px solid #eee;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 9px;
+}
+
+.chat-input button {
+  margin-left: 6px;
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 9px 12px;
+  cursor: pointer;
+}
+
+@media(max-width: 700px) {
+  header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding: 65px 6%;
+  }
+
+  section {
+    padding: 48px 6%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">🌿 Health for All</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#sdg3">SDG 3</a>
+    <a href="#physical">Physical Health</a>
+    <a href="#mental">Mental Health</a>
+    <a href="#healthcare">Healthcare</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#contact">Contact Us</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME -->
+<div class="hero" id="home">
+  <h1>Good Health.<br>Better Future.</h1>
+  <p>
+    Promoting healthy lives and well-being for everyone,
+    at every age. Together, let's build a healthier world.
+  </p>
+  <a href="#sdg3" class="btn">Explore SDG 3</a>
+</div>
+
+<!-- SDG 3 -->
+<section id="sdg3">
+  <h2 class="section-title">What is SDG 3?</h2>
+  <p class="subtitle">
+    Sustainable Development Goal 3 is one of the United Nations'
+    17 Sustainable Development Goals. Its aim is to ensure healthy
+    lives and promote well-being for all.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">❤️</div>
+      <h3>Healthy Lives</h3>
+      <p>Everyone deserves access to the conditions and services
+      needed to live a healthy life.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌍</div>
+      <h3>Well-being for All</h3>
+      <p>Health and well-being should be supported in every
+      community, regardless of background.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🏥</div>
+      <h3>Better Healthcare</h3>
+      <p>Accessible, affordable and quality healthcare is essential
+      for healthier societies.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <h3>2030</h3>
+      <p>Target year for the UN Sustainable Development Goals</p>
+    </div>
+    <div class="stat">
+      <h3>17</h3>
+      <p>United Nations Sustainable Development Goals</p>
+    </div>
+    <div class="stat">
+      <h3>3</h3>
+      <p>Good Health and Well-being</p>
+    </div>
+  </div>
+</section>
+
+<!-- PHYSICAL HEALTH -->
+<section class="highlight" id="physical">
+  <h2 class="section-title">Physical Health</h2>
+  <p class="subtitle">
+    Physical health is about keeping our bodies healthy,
+    active and functioning well.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🥗</div>
+      <h3>Balanced Nutrition</h3>
+      <p>Eat a variety of fruits, vegetables, whole grains
+      and other nutritious foods.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🏃</div>
+      <h3>Physical Activity</h3>
+      <p>Regular movement and age-appropriate exercise
+      support physical fitness.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">💤</div>
+      <h3>Good Sleep</h3>
+      <p>A consistent sleep routine helps the body and
+      brain rest and recover.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🧼</div>
+      <h3>Personal Hygiene</h3>
+      <p>Handwashing, dental care and cleanliness
+      help prevent illness.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MENTAL HEALTH -->
+<section id="mental">
+  <h2 class="section-title">Mental Health Matters</h2>
+  <p class="subtitle">
+    Mental health is an important part of overall health.
+    It affects how we think, feel and interact with others.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">🧠</div>
+      <h3>Emotional Well-being</h3>
+      <p>Recognising emotions and learning healthy ways
+      to manage everyday challenges.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">👨‍👩‍👧</div>
+      <h3>Social Support</h3>
+      <p>Talking with trusted friends, family members
+      or supportive adults can help.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🌳</div>
+      <h3>Relaxation</h3>
+      <p>Taking breaks, enjoying hobbies and spending
+      time outdoors can support well-being.</p>
+    </div>
+  </div>
+
+  <p style="text-align:center; margin-top:25px">
+    If you are struggling emotionally, consider speaking
+    with a trusted adult or qualified health professional.
+  </p>
+</section>
+
+<!-- HEALTHCARE -->
+<section class="highlight" id="healthcare">
+  <h2 class="section-title">Healthcare for Everyone</h2>
+  <p class="subtitle">
+    Universal health coverage means that people can access
+    essential quality health services without suffering
+    financial hardship.
+  </p>
+
+  <div class="cards">
+    <div class="card">
+      <div class="emoji">💉</div>
+      <h3>Vaccination</h3>
+      <p>Vaccines help protect individuals and communities
+      against many infectious diseases.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🩺</div>
+      <h3>Regular Check-ups</h3>
+      <p>Health check-ups can help identify certain
+      health concerns early.</p>
+    </div>
+
+    <div class="card">
+      <div class="emoji">🚑</div>
+      <h3>Emergency Care</h3>
+      <p>Timely emergency medical services can save lives
+      and reduce complications.</p>
+    </div>
+  </div>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+  <h2 class="section-title">Test Your Knowledge!</h2>
+  <p class="subtitle">
+    Take this short quiz and see what you know about SDG 3.
+  </p>
+
+  <div class="quiz-box">
+    <form id="quiz-form">
+
+      <div class="quiz-question">
+        <h3>1. What does SDG 3 focus on?</h3>
+        <label><input type="radio" name="q1" value="a"> Climate Action</label>
+        <label><input type="radio" name="q1" value="b"> Good Health and Well-being</label>
+        <label><input type="radio" name="q1" value="c"> Quality Education</label>
+      </div>
+
+      <div class="quiz-question">
+        <h3>2. How many Sustainable Development Goals are there?</h3>
+        <label><input type="radio" name="q2" value="a"> 10</label>
+        <label><input type="radio" name="q2" value="b"> 15</label>
+        <label><input type="radio" name="q2" value="c"> 17</label>
+      </div>
+
+      <div class="quiz-question">
+        <h3>3. Which helps prevent the spread of germs?</h3>
+        <label><input type="radio" name="q3" value="a"> Handwashing</label>
+        <label><input type="radio" name="q3" value="b"> Skipping meals</label>
+        <label><input type="radio" name="q3" value="c"> Avoiding sleep</label>
+      </div>
+
+      <div class="quiz-question">
+        <h3>4. Mental health is part of:</h3>
+        <label><input type="radio" name="q4" value="a"> Only physical health</label>
+        <label><input type="radio" name="q4" value="b"> Overall health</label>
+        <label><input type="radio" name="q4" value="c"> Neither</label>
+      </div>
+
+      <div class="quiz-question">
+        <h3>5. What is the target year for the SDGs?</h3>
+        <label><input type="radio" name="q5" value="a"> 2025</label>
+        <label><input type="radio" name="q5" value="b"> 2030</label>
+        <label><input type="radio" name="q5" value="c"> 2040</label>
+      </div>
+
+      <button class="btn" type="submit">Submit Answers</button>
+    </form>
+
+    <p id="quiz-result" aria-live="polite"></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="highlight" id="contact">
+  <h2 class="section-title">Contact Us</h2>
+  <p class="subtitle">
+    Have a question or suggestion about our SDG 3 project?
+    Send us a message.
+  </p>
+
+  <div class="contact-box">
+    <form id="contact-form">
+      <label for="contact-name">Your Name</label>
+      <input id="contact-name" type="text" required
+             placeholder="Enter your name">
+
+      <label for="contact-email">Email Address</label>
+      <input id="contact-email" type="email" required
+             placeholder="Enter your email">
+
+      <label for="contact-message">Your Message</label>
+      <textarea id="contact-message" required
+                placeholder="Write your message here..."></textarea>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
+    <p id="contact-result" aria-live="polite"></p>
+    <p style="font-size:13px; margin-top:12px">
+      Demo form: messages are not transmitted or stored.
+      A form service or backend is needed to receive submissions.
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <h3>🌿 Health for All</h3>
+  <p>Promoting Good Health and Well-being for Everyone.</p>
+  <p>Inspired by United Nations Sustainable Development Goal 3.</p>
+  <p style="margin-top:12px">© 2026 Health for All | Educational Project</p>
+  <p><a href="https://sdgs.un.org/goals/goal3" target="_blank" rel="noopener">Official UN SDG 3 Information</a></p>
+</footer>
+
+<!-- CHATBOT -->
+<button class="chat-button" id="chat-toggle"
+        aria-expanded="false" aria-controls="chat-window">
+  💬 Ask HealthBot
+</button>
+
+<div class="chat-window" id="chat-window">
+  <div class="chat-header">🌿 HealthBot – Website Assistant</div>
+  <div class="chat-messages" id="chat-messages" aria-live="polite">
+    <div class="message">
+      Hello! I'm HealthBot. Ask me about SDG 3, physical health,
+      mental well-being or healthcare.
+    </div>
+  </div>
+  <form class="chat-input" id="chat-form">
+    <input id="chat-input" type="text"
+           placeholder="Ask a question..." autocomplete="off"
+           aria-label="Your question">
+    <button type="submit">Send</button>
+  </form>
+</div>
+
+<script>
+// QUIZ
+document.getElementById("quiz-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const answers = {
+    q1: "b",
+    q2: "c",
+    q3: "a",
+    q4: "b",
+    q5: "b"
+  };
+
+  let score = 0;
+  let unanswered = 0;
+
+  for (const question in answers) {
+    const selected = document.querySelector(
+      `input[name="${question}"]:checked`
+    );
+
+    if (!selected) unanswered++;
+    else if (selected.value === answers[question]) score++;
+  }
+
+  const result = document.getElementById("quiz-result");
+
+  if (unanswered > 0) {
+    result.textContent = `Please answer all questions. ${unanswered} remaining.`;
+  } else {
+    result.textContent = `You scored ${score}/5! ${
+      score === 5 ? "Excellent work!" :
+      score >= 3 ? "Great effort!" : "Keep learning and try again!"
+    }`;
+  }
+});
+
+// CONTACT FORM DEMO
+document.getElementById("contact-form").addEventListener("submit", function(e) {
+  e.preventDefault();
+  document.getElementById("contact-result").textContent =
+    "Thank you! This is a demonstration form. No message has been sent.";
+  this.reset();
+});
+
+// CHATBOT
+const chatToggle = document.getElementById("chat-toggle");
+const chatWindow = document.getElementById("chat-window");
+const chatMessages = document.getElementById("chat-messages");
+const chatForm = document.getElementById("chat-form");
+const chatInput = document.getElementById("chat-input");
+
+chatToggle.addEventListener("click", function() {
+  const isOpen = chatWindow.style.display === "block";
+  chatWindow.style.display = isOpen ? "none" : "block";
+  chatToggle.setAttribute("aria-expanded", String(!isOpen));
+  if (!isOpen) chatInput.focus();
+});
+
+function addMessage(message, className) {
+  const div = document.createElement("div");
+  div.className = "message " + className;
+  div.textContent = message;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+}
+
+function getBotReply(question) {
+  const q = question.toLowerCase();
+
+  if (q.includes("sdg 3") || q.includes("goal 3")) {
+    return "SDG 3 is the United Nations goal to ensure healthy lives and promote well-being for everyone at every age.";
+  }
+
+  if (q.includes("mental health")) {
+    return "Mental health is an important part of overall health. Talking to trusted people and seeking qualified support can help.";
+  }
+
+  if (q.includes("physical health") || q.includes("fitness")) {
+    return "Physical health can be supported through balanced nutrition, regular movement, adequate sleep and good hygiene.";
+  }
+
+  if (q.includes("healthcare") || q.includes("hospital")) {
+    return "Healthcare includes preventive services, vaccinations, check-ups, treatment and emergency medical care.";
+  }
+
+  if (q.includes("nutrition") || q.includes("food")) {
+    return "A balanced diet includes a variety of fruits, vegetables, whole grains, protein sources and water.";
+  }
+
+  if (q.includes("sleep")) {
+    return "Good sleep supports learning, mood and general health. Try to keep a consistent sleep routine.";
+  }
+
+  if (q.includes("vaccine")) {
+    return "Vaccines help protect people and communities against certain infectious diseases. Ask a healthcare professional about recommended vaccines.";
+  }
+
+  if (q.includes("contact") || q.includes("message")) {
+    return "You can visit the Contact Us section of this website to find our demonstration message form.";
+  }
+
+  if (q.includes("hello") || q.includes("hi")) {
+    return "Hello! Welcome to Health for All. What would you like to learn about?";
+  }
+
+  return "I can answer basic questions about SDG 3, physical health, mental health, nutrition, sleep and healthcare. Try asking about one of these topics!";
+}
+
+chatForm.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const question = chatInput.value.trim();
+  if (!question) return;
+
+  addMessage(question, "user-message");
+  chatInput.value = "";
+
+  const reply = getBotReply(question);
+  addMessage(reply, "");
+});
+</script>
